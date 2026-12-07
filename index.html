@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101712" />
+    <meta
+      name="description"
+      content="Guide your little explorer through tricky levels, collect every coin, and reach the exit."
+    />
+    <title>Coin Quest — Tiny Trials</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Coin Quest home">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>COIN QUEST</span>
+        </a>
+        <span class="game-label"><span class="status-dot"></span> TINY TRIALS</span>
+      </header>
+
+      <section class="game-card" aria-labelledby="game-title">
+        <div class="game-heading">
+          <div>
+            <p class="eyebrow">A LITTLE ADVENTURE</p>
+            <h1 id="game-title">Coin <span>quest.</span></h1>
+          </div>
+          <p class="subtitle">Collect every coin. Outsmart the scouts. Solve each map.</p>
+        </div>
+
+        <div class="hud" aria-label="Game status">
+          <div class="hud-item">
+            <span class="hud-label">LEVEL</span>
+            <span class="hud-value" id="level-value">01 <small>/ 03</small></span>
+          </div>
+          <div class="hud-item coin-counter">
+            <span class="hud-label">COINS</span>
+            <span class="hud-value"><span class="coin-icon" aria-hidden="true">●</span> <span id="coin-count">0 / 5</span></span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">GATES</span>
+            <span class="hud-value" id="gate-count">CLEAR</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">TIME</span>
+            <span class="hud-value" id="time-value">48</span>
+          </div>
+          <div class="hud-item lives-item">
+            <span class="hud-label">LIVES</span>
+            <span class="hud-value lives" id="lives-value" aria-label="3 lives">♥ ♥ ♥</span>
+          </div>
+        </div>
+
+        <div class="board-wrap">
+          <canvas id="game-canvas" width="900" height="520" aria-label="Game board. Move your character with the cursor, arrow keys, or WASD. Collect coins, activate switches to open gates, and reach the exit.">
+            Your browser does not support the canvas element.
+          </canvas>
+          <div class="game-overlay" id="game-overlay">
+            <div class="overlay-card">
+              <span class="overlay-icon" id="overlay-icon" aria-hidden="true">✦</span>
+              <p class="overlay-kicker" id="overlay-kicker">READY, EXPLORER?</p>
+              <h2 id="overlay-title">Tiny trials<br />await.</h2>
+              <p id="overlay-copy">Move your cursor to guide your explorer. Collect every coin, dodge the scouts, and reach the exit. Later maps add switches and gates - step on a glowing switch to open its gate.</p>
+              <button class="play-button" id="play-button" type="button">Start adventure <span aria-hidden="true">→</span></button>
+              <p class="key-hint">OR USE <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / ARROW KEYS</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="board-footer">
+          <p id="game-message" aria-live="polite">A tiny hero. A pocketful of trouble.</p>
+          <div class="legend-group">
+            <span class="scout-hint"><span class="scout-swatch" aria-hidden="true"></span> SCOUTS CHASE WHEN THEY SPOT YOU</span>
+            <span class="switch-hint"><span class="switch-swatch" aria-hidden="true"></span> STEP ON SWITCHES TO OPEN GATES</span>
+            <span class="exit-hint"><span class="exit-swatch" aria-hidden="true"></span> EXIT NEEDS ALL COINS + OPEN GATES</span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>THINK QUICK <i>•</i> MOVE SMART</span>
+        <span>THREE LEVELS. ONE TINY HERO. <span aria-hidden="true">↗</span></span>
+      </footer>
+    </main>
+  </body>
+</html>
